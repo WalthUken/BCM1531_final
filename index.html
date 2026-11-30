@@ -212,6 +212,29 @@ html.mg-lock{overflow:hidden}
 .ap-ln{display:inline-block;width:16px;height:3px;border-radius:2px}
 .gx-dash{background:repeating-linear-gradient(90deg,#D85A30 0 5px,transparent 5px 9px)}
 @media (prefers-reduced-motion:reduce){#amphibolique .ap-el,#glyoxylate .gx-el,#amphibolique .ap-el path,#amphibolique .ap-nd>rect{transition:none}}
+#synthese .fa-dim{opacity:.13}
+#synthese #fa-svg g,#synthese #fa-svg line,#synthese #fa-svg path,#synthese #fa-svg text{transition:opacity .45s}
+#synthese .fa-sc{transition:opacity .5s}#synthese .fa-hid{opacity:0;pointer-events:none}
+#synthese .c-coral>circle{fill:var(--coral-f);stroke:var(--coral-s)}#synthese .c-coral>.ts{fill:var(--coral-t)}
+#synthese .c-blue>circle{fill:var(--blue-f);stroke:var(--blue-s)}#synthese .c-blue>.ts{fill:var(--blue-t)}
+#synthese .c-amber>circle{fill:var(--amber-f);stroke:var(--amber-s)}#synthese .c-amber>.ts{fill:var(--amber-t)}
+#synthese .c-teal>ellipse{fill:var(--teal-f);stroke:var(--teal-s)}
+@media (prefers-reduced-motion:no-preference){
+#synthese .fa-flow{stroke-dasharray:6 4;animation:fafl 1s linear 3}
+@keyframes fafl{to{stroke-dashoffset:-20}}
+#synthese .fa-in{animation:fain .7s ease both}
+@keyframes fain{from{opacity:0;transform:translate(var(--dx,0px),var(--dy,0px))}}
+#synthese .fa-fd{animation:fafd .5s ease .35s both}
+@keyframes fafd{from{opacity:0}}
+#synthese .fa-out{animation:faout 1.1s ease forwards}
+@keyframes faout{0%{opacity:1}100%{opacity:0;transform:translate(var(--dx,0px),var(--dy,-40px))}}
+#synthese .fa-pulse{animation:fapu .8s ease-in-out 4 alternate}
+@keyframes fapu{to{opacity:.45}}}
+#synthese .fa-k{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:10px;transition:opacity .4s}
+#synthese .fa-k.fa-off{opacity:.25}
+#synthese .fa-k div{background:var(--hover);border-radius:8px;padding:5px 8px;text-align:center}
+#synthese .fa-k b{display:block;font-size:18px;font-weight:500}
+#synthese .fa-k span{font-size:12px;color:var(--s)}
 #betaoxydation .bo-fd{animation:bo-fd .6s ease both}
 @keyframes bo-fd{from{opacity:0}to{opacity:1}}
 #betaoxydation .bo-mv{transition:transform 1s ease,opacity .6s}
@@ -1066,6 +1089,26 @@ main{max-width:1180px}
 <div class="bo-eq" id="bo-e2">2) β-oxydation (mitochondrie) : Acyl-CoA + CoA → Acétyl-CoA + Acyl-CoA (−2 C)</div>
 <div class="bo-eq" id="bo-e3">3) Cycle ATC (Krebs) : Acétyl-CoA → CO₂ + H₂O + ATP</div>
 <div class="bo-k"><div><b id="bo-kC">16</b><span>Carbones de la chaîne</span></div><div><b id="bo-kA">0</b><span>Acétyl-CoA</span></div><div><b id="bo-kF">0</b><span>FADH₂</span></div><div><b id="bo-kN">0</b><span>NADH</span></div></div>
+</div>
+</div>
+</section>
+
+<section id="synthese">
+<h2>Synthèse des acides gras : la voie complète, de la mitochondrie au palmitate</h2>
+<p class="src">Cours synchrone 7, diapositives 22 à 38</p>
+<div class="card split">
+<div class="fig">
+<div class="modes gy-nav" id="fa-modes"></div>
+<svg id="fa-svg" width="100%" viewBox="0 0 680 372" role="img"><title>Synthèse des acides gras</title><desc>L'acétyl-CoA de la matrice sort en citrate, que la citrate lyase recoupe dans le cytosol. L'oxaloacétate revient en pyruvate par la malate DH et l'enzyme malique, qui fait du NADPH. L'acétyl-CoA carboxylase, enzyme-clé régulée par l'insuline, le citrate, le glucagon, l'adrénaline et l'acyl-CoA, fait le malonyl-CoA. Sur la synthase, chargement, condensation, réduction, déshydratation et réduction ajoutent 2 carbones par tour, sept tours jusqu'au palmitate libéré par la thiolase. Le palmitate est ensuite allongé, désaturé ou estérifié.</desc>
+<defs><marker id="fa-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<g id="fa-A" class="fa-sc"></g><g id="fa-B" class="fa-sc fa-hid"></g><g id="fa-C" class="fa-sc fa-hid"></g><g id="fa-dyn"></g>
+</svg>
+<div class="ps-leg" style="margin:4px 0 0"><span><i class="gy-sw" style="background:var(--coral-f);border:.5px solid var(--coral-s);border-radius:50%;width:12px"></i>acétyl-CoA de départ</span><span><i class="gy-sw" style="background:var(--blue-f);border:.5px solid var(--blue-s);border-radius:50%;width:12px"></i>apport des malonyl</span><span><i class="gy-sw" style="background:var(--amber-f);border:.5px solid var(--amber-s);border-radius:50%;width:12px"></i>CO₂ qui part</span><span style="color:var(--muted)">couleurs : complément hors diapo</span></div>
+<div class="ctl"><button class="icon" id="fa-prev" aria-label="Étape précédente"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6l6 6"/></svg></button><button class="icon" id="fa-replay" aria-label="Rejouer l'étape"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 5v6h-6"/></svg></button><button class="icon" id="fa-next" aria-label="Étape suivante"><svg viewBox="0 0 24 24"><path d="M9 6l6 6l-6 6"/></svg></button><div class="dots" id="fa-dots"></div><span class="cnt" id="fa-cnt" style="white-space:nowrap"></span></div>
+</div>
+<div class="side">
+<div class="cap"><div class="ttl" id="fa-ttl"></div><div class="txt" id="fa-txt"></div><div class="note" id="fa-note"></div></div>
+<div class="fa-k fa-off" id="fa-k"><div><b id="fa-k1">0</b><span>Malonyl-CoA</span></div><div><b id="fa-k2">0</b><span>NADPH</span></div><div><b id="fa-k3">0</b><span>CO₂ libérés</span></div><div><b id="fa-k4">0</b><span>Carbones</span></div></div>
 </div>
 </div>
 </section>
@@ -2414,6 +2457,114 @@ go(0);
 })();
 </script>
 <script>
+/* Synchrone 7 : synthèse des acides gras, voie complète (diapositives 22 à 38), ids fa-. Chaque étape joue une courte ligne de temps (setTimeout annulé par tok), pas de boucle. */
+(function(){
+const $=id=>document.getElementById(id);
+const box=(cx,cy,w,l,c,s)=>`<g class="${c}" data-s="${s}"><rect x="${cx-w/2}" y="${cy-17}" width="${w}" height="34" rx="6" stroke-width="0.5"/><text class="th" x="${cx}" y="${cy}" text-anchor="middle" dominant-baseline="central">${l}</text></g>`;
+const pw=t=>t.length*6.6+18;
+const pill=(cx,cy,t,c,s,cl,st)=>{const w=pw(t);return `<g class="${c} ${cl||''}" ${s!=null?`data-s="${s}"`:''} style="${st||''}"><rect x="${cx-w/2}" y="${cy-9}" width="${w}" height="18" rx="9" stroke-width="0.5"/><text class="ts" x="${cx}" y="${cy}" text-anchor="middle" dominant-baseline="central">${t}</text></g>`};
+const pillL=(x,cy,t,c,s)=>pill(x+pw(t)/2,cy,t,c,s);
+const ar=(x1,y1,x2,y2,s)=>`<line class="arr" data-s="${s}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" marker-end="url(#fa-ar)"/>`;
+const tx=(x,y,t,s,a,c)=>`<text class="${c||'ts'}" data-s="${s}" x="${x}" y="${y}" text-anchor="${a||'start'}" dominant-baseline="central">${t}</text>`;
+const cont=(x,y,w,h,s)=>`<rect data-s="${s}" x="${x}" y="${y}" width="${w}" height="${h}" rx="12" style="fill:none;stroke:var(--bs);stroke-dasharray:4 4"/>`;
+$('fa-A').innerHTML=cont(20,30,284,330,'0 1 2')+cont(338,30,322,330,'0 1 2')
++`<line x1="316" y1="30" x2="316" y2="360" style="stroke:var(--muted)" stroke-width="1.5"/><line x1="326" y1="30" x2="326" y2="360" style="stroke:var(--muted)" stroke-width="1.5"/>`
++tx(36,52,'Matrice mitochondriale','0 1 2')+tx(354,52,'Cytosol','0 1 2')
++box(85,140,110,'Acétyl-CoA','c-coral','0')
++`<path data-s="0" d="M140 140 Q182 140 188 124" fill="none" style="stroke:var(--s)" stroke-width="1.5"/>`
++box(190,90,120,'Citrate','c-gray','0')+box(190,190,120,'Oxaloacétate','c-gray','0 2')+box(190,320,120,'Pyruvate','c-gray','2')
++ar(190,173,190,109,'0')+tx(200,150,'citrate synthase','0')
++`<g class="c-teal" data-s="0"><ellipse cx="321" cy="90" rx="9" ry="15" stroke-width="0.5"/></g><g class="c-teal" data-s="2"><ellipse cx="321" cy="320" rx="9" ry="15" stroke-width="0.5"/></g>`
++ar(250,90,408,90,'0')+ar(380,116,262,116,'0')+tx(300,132,'malate ou α-KG','0','end')
++box(470,90,120,'Citrate','c-gray','0 1')
++ar(470,107,470,171,'1')+tx(462,124,'citrate lyase','1','end')+pill(412,148,'ATP + CoASH','c-amber','1')
++`<path data-s="1" class="arr" d="M472 138 Q505 150 546 150" fill="none" marker-end="url(#fa-ar)"/>`+box(605,150,110,'Acétyl-CoA','c-coral','1')
++box(470,190,120,'Oxaloacétate','c-gray','1 2')
++ar(470,207,470,236,'2')+tx(462,222,'malate DH','2','end')+pill(530,222,'NADH → NAD⁺','c-gray','2')
++box(470,255,120,'Malate','c-gray','2')
++ar(470,272,470,301,'2')+tx(462,287,'enzyme malique','2','end')+pill(538,287,'NADP⁺ → NADPH','c-purple','2')+pill(622,287,'CO₂','c-gray','2')
++box(470,320,120,'Pyruvate','c-gray','2')
++ar(410,320,252,320,'2')
++ar(190,303,190,209,'2')+tx(180,240,'pyruvate carboxylase','2','end')+pill(140,262,'ATP + CO₂','c-amber','2');
+$('fa-B').innerHTML=box(100,50,120,'Acétyl-CoA','c-coral','3 4 9')+ar(162,50,326,50,'3')+tx(244,38,'acétyl-CoA carboxylase','3','middle')+pill(244,67,'ATP + HCO₃⁻, biotine','c-amber','3')+box(390,50,120,'Malonyl-CoA','c-blue','3 4 9')
++pillL(470,30,'+ insuline (déphosphorylation)','c-teal','3')+pillL(470,52,'+ citrate','c-teal','3')+pillL(470,74,'− glucagon, adrénaline','c-red','3')+pillL(470,96,'− acyl-CoA','c-red','3')
++`<path data-s="4" class="arr" d="M100 67 L100 200 L116 200" fill="none" marker-end="url(#fa-ar)"/>`+ar(390,67,390,137,'4 9')
++cont(120,140,540,200,'4 5 6 7 8 9')+tx(136,160,'Synthase des acides gras (dimère)','4 5 6 7 8 9')
++`<g class="c-purple" data-s="4 5 6 7 8 9"><rect x="548" y="150" width="80" height="26" rx="6" stroke-width="0.5"/><text class="th" x="588" y="163" text-anchor="middle" dominant-baseline="central">KS</text></g>`
++`<g class="c-purple" data-s="4 5 6 7 8 9"><rect x="548" y="296" width="80" height="26" rx="6" stroke-width="0.5"/><text class="th" x="588" y="309" text-anchor="middle" dominant-baseline="central">ACP</text></g>`
++`<line data-s="4 5 6 7 8 9" x1="578" y1="176" x2="578" y2="195" style="stroke:var(--s)" stroke-width="1.5"/><path data-s="4 5 6 7 8 9" d="M578 296 q5 -4 0 -8 q-5 -4 0 -8 q5 -4 0 -8" fill="none" style="stroke:var(--s)" stroke-width="1.5"/>`;
+$('fa-C').innerHTML=box(340,58,170,'Palmitate (C16)','c-teal','10')
++`<path data-s="10" class="arr" d="M300 76 L130 146" fill="none" marker-end="url(#fa-ar)"/>`+ar(340,76,340,146,'10')+`<path data-s="10" class="arr" d="M380 76 L550 146" fill="none" marker-end="url(#fa-ar)"/>`
++[[130,'Élongation','élongases, C18 à C24'],[340,'Désaturation','Δ9, Δ6, Δ5, Δ4'],[550,'Estérification','TG, cholestérol estérifié']].map(([x,a,b])=>`<g class="c-gray" data-s="10"><rect x="${x-92}" y="150" width="184" height="56" rx="8" stroke-width="0.5"/><text class="th" x="${x}" y="169" text-anchor="middle" dominant-baseline="central">${a}</text><text class="ts" x="${x}" y="189" text-anchor="middle" dominant-baseline="central">${b}</text></g>`).join('')
++cont(40,232,600,104,'10')+tx(340,260,'Acétyl-CoA + 7 malonyl-CoA + 14 NADPH + 14 H⁺','10','middle','t')+tx(340,286,'→ palmitate + 7 CO₂ + 14 NADP⁺ + 8 CoASH + 6 H₂O','10','middle','t')+tx(340,314,'NADPH : 50 % voie des pentoses phosphates, 50 % enzyme malique','10','middle');
+const bead=(cx,cy,o,n,cl,st,r)=>`<g class="${o==='a'?'c-coral':o==='m'?'c-blue':'c-amber'} ${cl||''}" style="${st||''}"><circle cx="${cx}" cy="${cy}" r="${r||10}" stroke-width="0.5"/><text class="ts" x="${cx}" y="${cy}" text-anchor="middle" dominant-baseline="central" style="font-size:11px">${n}</text></g>`;
+const LN='style="stroke:var(--s)" stroke-width="1.5"';
+function row(b,y,f,o){o=o||{};const L=b.length,x1=o.x1||550,X=i=>x1-(L-1-i)*24;let s='<g class="fa-fd">';
+for(let i=0;i<L-1;i++){const a=X(i)+10,c=X(i+1)-10;if(o.db&&L-i===3)s+=`<line x1="${a}" y1="${y-3}" x2="${c}" y2="${y-3}" ${LN}/><line x1="${a}" y1="${y+3}" x2="${c}" y2="${y+3}" ${LN}/>`;else s+=`<line x1="${a}" y1="${y}" x2="${c}" y2="${y}" ${LN}/>`}
+s+='</g>';for(let i=0;i<L;i++){const r=f?f(i,L):['',''];s+=bead(X(i),y,b[i],L-i,r[0],r[1])}
+if(o.ox)o.ox.forEach(([c,k])=>{const x=X(L-c);if(k==='O')s+=`<g class="fa-fd"><line x1="${x-2}" y1="${y-11}" x2="${x-2}" y2="${y-22}" ${LN}/><line x1="${x+2}" y1="${y-11}" x2="${x+2}" y2="${y-22}" ${LN}/><text class="ts" x="${x}" y="${y-30}" text-anchor="middle" dominant-baseline="central">O</text></g>`;
+else s+=`<g class="fa-in" style="--dy:-8px"><line x1="${x}" y1="${y-11}" x2="${x}" y2="${y-22}" ${LN}/><text class="ts" x="${x}" y="${y-30}" text-anchor="middle" dominant-baseline="central">${k}</text></g>`});
+return s}
+function link(L,y){return L?`<line x1="560" y1="${y}" x2="569" y2="${y}" ${LN}/><text class="ts" x="578" y="${y}" text-anchor="middle" dominant-baseline="central">S</text>`:`<text class="ts" x="578" y="${y}" text-anchor="middle" dominant-baseline="central">SH</text>`}
+const N=(cl,st)=>()=>[cl,st];
+const KY=205,AY=262,EV=[400,305];
+const tour=n=>({acp:'aa'+'m'.repeat(2*n),acpf:(i,L)=>i<L-2?['fa-in',n===2?'--dy:-57px':'--dx:48px']:['',''],ox:[[1,'O']],outs:[[502,AY,'--dy:-70px;--dx:-20px']],enz:`Tour ${n} : condensation, réduction, déshydratation, réduction`,name:`${2+2*n} C-acyl-ACP`,cnt:[n,2*n,n,2+2*n],d:n===7?1100:800});
+const S=[
+{sc:'A',t:"Sortir l'acétyl-CoA de la mitochondrie",x:"L'acétyl-CoA est fait dans la matrice, mais la synthèse se fait dans le cytosol. Il se condense avec l'oxaloacétate (citrate synthase) et sort sous forme de citrate, par un antiport qui fait entrer en échange un anion dicarboxylate : malate ou α-cétoglutarate.",n:"Diapositives 23 et 24 : le système transporteur de citrate."},
+{sc:'A',t:"La citrate lyase recoupe le citrate",x:"Dans le cytosol, la citrate lyase coupe le citrate en acétyl-CoA et oxaloacétate, en consommant un ATP et un CoASH. L'acétyl-CoA est maintenant du côté où se fait la synthèse.",n:"Diapositives 23 et 25."},
+{sc:'A',t:"Le retour de l'oxaloacétate, et du NADPH en prime",x:"L'oxaloacétate ne repasse pas la membrane. La malate DH le réduit en malate (NADH → NAD⁺), puis l'enzyme malique le décarboxyle en pyruvate en faisant du NADPH. Le pyruvate rentre dans la matrice, où la pyruvate carboxylase refait l'oxaloacétate (ATP + CO₂). Chaque tour de navette coûte 2 ATP et convertit un NADH en NADPH.",n:"Diapositives 24 et 25 : 50 % du NADPH vient de la voie des pentoses phosphates, 50 % de l'enzyme malique."},
+{sc:'B',t:"L'acétyl-CoA carboxylase, enzyme-clé",x:"L'ACC carboxyle l'acétyl-CoA (2 C) en malonyl-CoA (3 C), avec de la biotine et un ATP. C'est l'enzyme limitante. Phosphorylée, elle est inactive : le glucagon et l'adrénaline la font phosphoryler (AMPc), l'insuline la fait déphosphoryler. L'acyl-CoA l'inhibe (rétroinhibition), le citrate l'active.",n:"Diapositives 26 et 38.",ph:[{cnt:[0,0,0,0]}]},
+{sc:'B',t:"Chargement sur la synthase",x:"Deux transacylases chargent l'acétyl puis le malonyl sur le SH de l'ACP, un bras phosphopantéthéine comme celui du CoA. L'acétyl passe d'abord sur le SH de l'enzyme condensante (KS, cétoacyl-ACP synthase), ce qui libère l'ACP pour le malonyl.",n:"Diapositives 22, 28 et 32 (étape 1, chargement de la protéine chaperone).",ph:[
+{acp:'aa',acpf:N('fa-in','--dy:-40px'),ox:[[1,'O']],enz:'Acétyl-CoA:ACP transacylase',name:'Acétyl-ACP',pills:[['CoASH','c-gray','fa-out','--dy:-30px']],cnt:[0,0,0,2]},
+{ks:'aa',ksf:N('fa-in','--dy:57px'),acp:'xmm',acpf:N('fa-in','--dy:-40px'),ox:[[1,'O']],coo:1,enz:"L'acétyl passe sur KS, malonyl-CoA:ACP transacylase",name:'Acétyl-KS + malonyl-ACP',pills:[['CoASH','c-gray','fa-out','--dy:-30px']],cnt:[1,0,0,2]}]},
+{sc:'B',t:"Condensation : 2 C + 3 C − CO₂ = 4 C",x:"L'enzyme condensante transfère l'acétyl sur le malonyl-ACP, et le carboxyle du malonyl part en CO₂. On obtient l'acétoacétyl-ACP, 4 C, avec une cétone en C3. Le KS redevient libre.",n:"Diapositive 32 : « on se sert de 3C, on ajoute 2C − 1C = 4C ». Complément hors diapo : le CO₂ perdu est celui que l'ACC avait ajouté.",ph:[
+{ks:'aa',acp:'xmm',acpf:(i)=>i===0?['fa-pulse','']:['',''],ox:[[1,'O']],coo:1,enz:'Cétoacyl-ACP synthase (KS)',name:'Acétyl-KS + malonyl-ACP',cnt:[1,0,0,2]},
+{acp:'aamm',acpf:(i)=>i<2?['fa-in','--dy:-57px']:['',''],ox:[[1,'O'],[3,'O']],outs:[[502,AY,'--dy:-70px;--dx:-20px']],enz:'Cétoacyl-ACP synthase (KS)',name:'Acétoacétyl-ACP (4 C)',cnt:[1,0,1,4]}]},
+{sc:'B',t:"Première réduction (NADPH)",x:"La cétoacyl-ACP réductase réduit la cétone du C3 en alcool, avec un NADPH.",n:"Diapositives 28 et 32, étape 3.",ph:[
+{acp:'aamm',ox:[[1,'O'],[3,'O']],enz:'Cétoacyl-ACP réductase',name:'Acétoacétyl-ACP (4 C)',pills:[['NADPH + H⁺','c-purple','fa-in','--dy:20px']],cnt:[1,0,1,4]},
+{acp:'aamm',ox:[[1,'O'],[3,'OH']],enz:'Cétoacyl-ACP réductase',name:'D-β-hydroxybutyryl-ACP',pills:[['NADP⁺','c-purple','fa-out','--dy:30px']],cnt:[1,1,1,4]}]},
+{sc:'B',t:"Déshydratation",x:"La β-hydroxyacyl-ACP déshydratase retire un H₂O : il se forme une double liaison trans entre C2 et C3.",n:"Diapositives 28 et 32, étape 4.",ph:[
+{acp:'aamm',ox:[[1,'O'],[3,'OH']],enz:'β-hydroxyacyl-ACP déshydratase',name:'D-β-hydroxybutyryl-ACP',cnt:[1,1,1,4]},
+{acp:'aamm',db:1,ox:[[1,'O']],enz:'β-hydroxyacyl-ACP déshydratase',name:'trans-Buténoyl-ACP',pills:[['H₂O','c-gray','fa-out','--dy:-30px']],cnt:[1,1,1,4]}]},
+{sc:'B',t:"Deuxième réduction (NADPH)",x:"L'énoyl-ACP réductase réduit la double liaison avec un second NADPH. Le butyryl-ACP a 4 C saturés : le premier tour est terminé.",n:"Diapositives 28 et 32, étape 5.",ph:[
+{acp:'aamm',db:1,ox:[[1,'O']],enz:'Énoyl-ACP réductase',name:'trans-Buténoyl-ACP',pills:[['NADPH + H⁺','c-purple','fa-in','--dy:20px']],cnt:[1,1,1,4]},
+{acp:'aamm',ox:[[1,'O']],enz:'Énoyl-ACP réductase',name:'Butyryl-ACP (4 C)',pills:[['NADP⁺','c-purple','fa-out','--dy:30px']],cnt:[1,2,1,4]}]},
+{sc:'B',t:"Tours 2 à 7, puis la thiolase",x:"Le butyryl-ACP revient à l'étape de condensation à la place de l'acétyl-ACP : il passe sur KS, un nouveau malonyl se charge sur l'ACP, et les quatre réactions recommencent. Chaque tour ajoute 2 C du côté du C1. Après 7 tours, le palmityl-ACP (C16) est libéré par la thiolase.",n:"Diapositives 28 et 32. Le dessin le montre : les 2 C de l'acétyl-CoA de départ finissent en C15 et C16.",ph:[
+{ks:'aamm',ksf:N('fa-in','--dy:57px'),acp:'xmm',acpf:N('fa-in','--dy:-40px'),ox:[[1,'O']],coo:1,enz:'Le butyryl passe sur KS, nouveau malonyl-ACP',name:'Butyryl-KS + malonyl-ACP',cnt:[2,2,1,4],d:1200},
+tour(2),tour(3),tour(4),tour(5),tour(6),tour(7),
+{free:1,enz:'Thiolase',name:'Palmitate (C16)',pills:[['thiolase','c-purple','fa-in','--dy:20px']],cnt:[7,14,7,16]}]},
+{sc:'C',t:"Bilan et destin du palmitate",x:"Il faut 1 acétyl-CoA, 7 malonyl-CoA et 14 NADPH pour un palmitate, avec 7 CO₂ libérés. Le palmitate (16 C, saturé) peut ensuite être allongé par des élongases (RE et mitochondrie, C18 à C24), désaturé (Δ9, Δ6, Δ5 et Δ4 seulement, d'où les acides gras essentiels), ou estérifié en triglycérides et en cholestérol estérifié.",n:"Diapositives 31, 35, 36 et 37. NADPH ≠ NADH : le NADPH sert aux synthèses, surtout dans le cytosol (diapositive 34).",ph:[{cnt:[7,14,7,16]}]}];
+let cur=0,tok=0;
+const B=["Navette", "Citrate lyase", "Retour, NADPH", "ACC", "Chargement", "Condensation", "Réduction 1", "Déshydratation", "Réduction 2", "Tours 2 à 7", "Bilan"],dots=$('fa-dots'),modes=$('fa-modes');
+modes.innerHTML=B.map((b,j)=>`<button class="md" data-i="${j}">${j+1}. ${b}</button>`).join('');
+dots.innerHTML=B.map((b,j)=>`<span class="dot" data-i="${j}" title="${b}"></span>`).join('');
+modes.querySelectorAll('.md').forEach(b=>b.onclick=()=>go(+b.dataset.i));
+dots.querySelectorAll('.dot').forEach(b=>b.onclick=()=>go(+b.dataset.i));
+function draw(p){let s='';if(!p){$('fa-dyn').innerHTML='';return}
+if(S[cur].sc!=='B'||cur<4){$('fa-dyn').innerHTML='';if(p.cnt)p.cnt.forEach((v,i)=>$('fa-k'+(i+1)).textContent=v);return}
+if(p.ks)s+=row(p.ks,KY,p.ksf);if(p.free)s+=row('aa'+'m'.repeat(14),KY,N('fa-in','--dy:57px'),{x1:510})+`<text class="ts fa-fd" x="524" y="${KY}" dominant-baseline="central">COO⁻</text>`;
+s+=link(p.ks?p.ks.length:0,KY);
+if(p.acp){s+=row(p.acp,AY,p.acpf,{db:p.db,ox:p.ox});if(p.coo)s+=`<text class="ts fa-fd" x="${550-(p.acp.length-1)*24}" y="${AY-24}" text-anchor="middle" dominant-baseline="central">COO⁻</text>`}
+s+=link(p.acp?p.acp.length:0,AY);
+(p.outs||[]).forEach(([x,y,st])=>s+=bead(x,y,'x','CO₂','fa-out',st,13));
+(p.pills||[]).forEach(([t,c,cl,st])=>s+=pill(EV[0],EV[1],t,c,null,cl,st));
+if(p.enz)s+=`<text class="ts fa-fd" x="136" y="182" dominant-baseline="central">${p.enz}</text>`;
+if(p.name)s+=`<text class="th fa-fd" x="136" y="324" dominant-baseline="central">${p.name}</text>`;
+$('fa-dyn').innerHTML=s;
+if(p.cnt)p.cnt.forEach((v,i)=>$('fa-k'+(i+1)).textContent=v)}
+function go(i){cur=(i+S.length)%S.length;const s=S[cur],t=++tok;
+['A','B','C'].forEach(k=>$('fa-'+k).classList.toggle('fa-hid',s.sc!==k));
+document.querySelectorAll('#fa-svg [data-s]').forEach(e=>{const on=e.dataset.s.split(' ').includes(String(cur));e.classList.toggle('fa-dim',!on);if(e.classList.contains('arr'))e.classList.toggle('fa-flow',on)});
+$('fa-k').classList.toggle('fa-off',cur<3);
+$('fa-ttl').textContent=(cur+1)+'. '+s.t;$('fa-txt').textContent=s.x;$('fa-note').textContent=s.n;$('fa-cnt').textContent=(cur+1)+' / '+S.length;
+modes.querySelectorAll('.md').forEach(b=>b.classList.toggle('on',+b.dataset.i===cur));dots.querySelectorAll('.dot').forEach(b=>b.classList.toggle('on',+b.dataset.i===cur));
+const ph=s.ph||[null];let k=0;
+const step=()=>{if(t!==tok)return;draw(ph[k]);const d=(ph[k]&&ph[k].d)||1300;k++;if(k<ph.length)setTimeout(step,d)};step()}
+$('fa-prev').onclick=()=>go(cur-1);$('fa-next').onclick=()=>go(cur+1);$('fa-replay').onclick=()=>go(cur);
+go(0);
+})();
+</script>
+<script>
 /* Synchrone 7 : désaturation (diapositive 30), ids ds-. Rien ne bouge avant un clic : chaque bouton joue une courte ligne de temps (setTimeout, pas de boucle). */
 (function(){
 const $=id=>document.getElementById(id),stage=$('ds-stage'),modes=$('ds-modes');
@@ -2522,6 +2673,8 @@ const MENU=[
 {id:'lipides',tab:'Synchrone 7',titre:'Lipides : lipogenèse, lipolyse, β-oxydation et synthèse des acides gras',src:'Cours synchrone 7',cat:'cat-lipides',k:'blue',items:[
  {id:'betaoxydation',t:'β-oxydation',d:"Le schéma général : activation, transport, oxydation du C3, coupure, tours, cycle ATC",
   k:'bêta-oxydation beta oxydation catabolisme acide gras acyl-CoA acétyl-CoA activation AMP PPi ATP mitochondrie cytosol carbone β C3 FADH₂ NADH coupure thiolyse tours palmitate cycle ATC Krebs CO₂'},
+ {id:'synthese',t:'Synthèse des acides gras',d:"La voie complète : navette du citrate, ACC, synthase, sept tours, bilan et destin du palmitate",
+  k:'synthèse acides gras lipogenèse citrate navette citrate lyase malate enzyme malique NADPH pyruvate carboxylase acétyl-CoA carboxylase ACC biotine malonyl-CoA insuline glucagon synthase ACP KS transacylase condensation réduction déshydratation thiolase palmitate élongation désaturation estérification'},
  {id:'elongation',t:'Élongation des acides gras',d:"De l'acyl-ACP à 4 C au palmitate, deux carbones par tour",
   k:'synthase acide gras ACP malonyl-CoA malonyl-ACP cétoacyl-ACP synthase enzyme condensant cétoacyl-ACP réductase énoyl-ACP réductase déshydratation NADPH CO₂ butyryl palmityl-ACP palmitate thiolase thioestérase lipogenèse'},
  {id:'desaturation',t:'Désaturation',d:"Les quatre désaturases (Δ9, Δ6, Δ5, Δ4) et la Δ12 qui manque",
