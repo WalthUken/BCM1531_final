@@ -166,8 +166,8 @@ html.mg-lock{overflow:hidden}
 .mg-burger,.mg-crumb{display:flex}
 .mg-panels{display:none}
 }
-@media (min-width:720px) and (max-width:1000px){.mg-tab{padding:0 7px}.mg-tab svg{display:none}.mg-tab.cur::after{left:7px;right:7px}.mg-brand{margin-right:6px}}
-@media (min-width:720px) and (max-width:820px){.mg-tab{font-size:13px;padding:0 5px}.mg-tab.cur::after{left:5px;right:5px}}
+@media (min-width:720px) and (max-width:1000px){.mg-tab{font-size:13px;padding:0 6px}.mg-tab svg{display:none}.mg-tab.cur::after{left:6px;right:6px}.mg-brand{margin-right:6px}}
+@media (min-width:720px) and (max-width:820px){.mg-tab{font-size:12px;padding:0 4px}.mg-tab.cur::after{left:4px;right:4px}}
 @media (prefers-reduced-motion:reduce){.mg-panel{animation:none}.mg-drawer,.mg-drawer.open,.mg-veil{transition:none}}
 .tr-hl{transition:opacity .4s}
 #glycolyse{--blue-f:#0C447C;--blue-s:#85B7EB;--blue-t:#B5D4F4}
@@ -274,6 +274,11 @@ html.mg-lock{overflow:hidden}
 #desaturation .md.ds-fd.on{background:var(--blue-f);color:var(--blue-t)}
 #desaturation .md[disabled]{opacity:.35;cursor:default}
 @media (prefers-reduced-motion:reduce){#desaturation .ds-mv,#desaturation .ds-dbl{transition:none}}
+#cetogenese .ck-n{transition:transform .9s cubic-bezier(.4,0,.2,1),opacity .5s ease}
+#cetogenese .c-coral>circle{fill:var(--coral-f);stroke:var(--coral-s)}#cetogenese .c-blue>circle{fill:var(--blue-f);stroke:var(--blue-s)}#cetogenese .c-amber>circle{fill:var(--amber-f);stroke:var(--amber-s)}
+#cetogenese .ck-k{fill:none;stroke:var(--s);stroke-width:1;stroke-dasharray:3 3}
+#cetogenese .ck-x{stroke:var(--danger);stroke-width:2}
+@media (prefers-reduced-motion:reduce){#cetogenese .ck-n{transition:none}}
 /* Grand écran : animation et commandes à gauche, texte à droite, la case tient dans la fenêtre */
 @media (min-width:980px){
 main{max-width:1180px}
@@ -1058,6 +1063,36 @@ main{max-width:1180px}
 </div>
 <div class="side">
 <div class="cap"><div class="ttl" id="am-ttl"></div><div class="txt" id="am-txt"></div><div class="note" id="am-note"></div></div>
+</div>
+</div>
+</section>
+
+<p class="catg" id="cat-cetogenese">Lipides : cétogenèse et cholestérogenèse (cours 7.2)</p>
+
+<section id="cetogenese">
+<h2>La cétogenèse : du foie aux tissus</h2>
+<p class="src">Cours 7.2, diapositives 3 à 6</p>
+<div class="card split">
+<div class="fig">
+<div class="modes gy-nav" id="ck-steps"></div>
+<svg width="100%" viewBox="0 0 680 375" role="img">
+<title>La cétogenèse</title>
+<desc>Dans la matrice mitochondriale du foie, la thiolase condense deux acétyl-CoA en acétoacétyl-CoA, la HMG-CoA synthase ajoute un troisième acétyl-CoA pour former le HMG-CoA, la HMG-CoA lyase le coupe en acétoacétate et en un acétyl-CoA, et la β-hydroxybutyrate déshydrogénase réduit l'acétoacétate en D-β-hydroxybutyrate. Les deux passent dans le sang, où une partie de l'acétoacétate se décarboxyle spontanément en acétone. Dans les tissus, l'acétoacétate reprend un CoA grâce au succinyl-CoA, puis la thiolase le coupe en deux acétyl-CoA qui entrent dans le cycle du citrate.</desc>
+<defs><marker id="ck-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect x="10" y="40" width="330" height="320" rx="12" fill="none" style="stroke:var(--bs)" stroke-dasharray="6 5"/>
+<rect x="350" y="40" width="120" height="320" rx="12" fill="none" style="stroke:var(--bs)" stroke-dasharray="6 5"/>
+<rect x="480" y="40" width="190" height="320" rx="12" fill="none" style="stroke:var(--bs)" stroke-dasharray="6 5"/>
+<text class="th" x="22" y="62">Foie : matrice mitochondriale</text>
+<text class="th" x="410" y="62" text-anchor="middle">Sang</text>
+<text class="th" x="575" y="62" text-anchor="middle">Tissus périphériques</text>
+<g id="ck-stage"></g>
+</svg>
+<div class="ps-leg" style="margin:4px 0 0"><span><i class="gy-sw" style="background:var(--coral-f);border:.5px solid var(--coral-s)"></i>acétyl-CoA 1</span><span><i class="gy-sw" style="background:var(--blue-f);border:.5px solid var(--blue-s)"></i>acétyl-CoA 2</span><span><i class="gy-sw" style="background:var(--amber-f);border:.5px solid var(--amber-s)"></i>acétyl-CoA 3</span><span><i class="gy-sw" style="background:var(--purple-f);border:.5px solid var(--purple-s)"></i>enzyme</span></div>
+<div class="ctl"><button class="icon" id="ck-prev" aria-label="Étape précédente"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6l6 6"/></svg></button><button class="icon" id="ck-play" aria-label="Lecture"></button><button class="icon" id="ck-next" aria-label="Étape suivante"><svg viewBox="0 0 24 24"><path d="M9 6l6 6l-6 6"/></svg></button><span class="cnt" id="ck-cnt"></span></div>
+</div>
+<div class="side">
+<div class="gy-ms"><span class="gy-m">Acétyl-CoA consommés (foie)<b id="ck-m1">0</b></span><span class="gy-m">Libérés (foie)<b id="ck-m2">0</b></span><span class="gy-m">Régénérés (tissus)<b id="ck-m3">0</b></span></div>
+<div class="cap"><div class="ttl" id="ck-ttl"></div><div class="txt" id="ck-txt"></div><div class="note" id="ck-note"></div></div>
 </div>
 </div>
 </section>
@@ -2636,6 +2671,74 @@ cap('Les quatre désaturases des mammifères',"La désaturation est accomplie pa
 })();
 </script>
 <script>
+/* Cours 7.2 : cétogenèse (diapositives 3 à 6), ids ck-. Moteur à nœuds nommés : un nœud qui garde sa clé glisse, un nœud absent s'efface. Part en pause, la lecture passe par Gate. */
+(function(){
+const $=id=>document.getElementById(id),stage=$('ck-stage'),SV='http://www.w3.org/2000/svg',live=new Map();
+const CO='c-coral',BL='c-blue',AM='c-amber',GR='c-gray',PU='c-purple',TE='c-teal';
+const B=(k,x,y,c,o,fx,fy,d)=>({k,t:'b',x,y,c,o,fx,fy,d});
+const P=(k,txt,x,y,c,o,fx,fy,d)=>({k,t:'p',txt,x,y,c,o,fx,fy,d});
+const L=(k,txt,x,y,o,d)=>({k,t:'l',txt,x,y,o,d});
+const A=(k,x,y,dx,dy,o)=>({k,t:'a',x,y,dx,dy,o});
+const KL=o=>[{k:'kl',t:'k',x:300,y:300,o},L('kll','Cycle de Krebs',300,340,o)];
+const AA=(x,y,o)=>[B('c2a',x,y,BL,o),B('c2b',x+21,y,BL,o),B('c3a',x+42,y,AM,o),B('c3b',x+63,y,AM,o)];
+const HB=(x,y,o,fx,fy)=>[B('h2a',x,y,BL,o,fx,fy),B('h2b',x+21,y,BL,o,fx&&fx+21,fy),B('h3a',x+42,y,AM,o,fx&&fx+42,fy),B('h3b',x+63,y,AM,o,fx&&fx+63,fy)];
+const ACE=o=>[B('g2a',378,300,BL,o,378,150,.7),B('g2b',399,300,BL,o,399,150,.7),B('g3a',420,300,AM,o,420,150,.7),B('g3b',455,300,AM,o,441,150,.7),L('lac','Acétone',399,326,o,.7),L('lco','CO₂',455,326,o,.7)];
+const F=[
+[P('box','β-oxydation des acides gras',120,92,TE),A('a0',120,104,0,18),B('c1a',50,140,CO),B('c1b',71,140,CO),P('coa1','CoA',100,140,GR),B('c2a',150,140,BL),B('c2b',171,140,BL),P('coa2','CoA',200,140,GR),B('c3a',250,140,AM),B('c3b',271,140,AM),P('coa3','CoA',300,140,GR),L('l0','3 acétyl-CoA',175,172),A('ak',200,186,78,94),{k:'x',t:'x',x:240,y:233},P('oaa','Oxaloacétate → néoglucogenèse',120,300,GR),A('ao',274,300,-44,0),...KL(.7)],
+[P('enz','Thiolase',105,104,PU),B('c2a',60,140,BL),B('c2b',81,140,BL),B('c1a',102,140,CO),B('c1b',123,140,CO),P('coa1','CoA',152,140,GR),L('l1','Acétoacétyl-CoA',105,170),P('coa2','CoA',60,215,GR,.55),L('lf2','CoA-SH libéré',60,240,.8),B('c3a',250,140,AM),B('c3b',271,140,AM),P('coa3','CoA',300,140,GR),L('l3','Acétyl-CoA',275,170),...KL(.35)],
+[P('enz','HMG-CoA synthase',115,100,PU),B('c3b',60,150,AM),B('c3a',81,150,AM),B('c2b',102,150,BL),B('c1a',123,150,CO),B('c1b',144,150,CO),P('coa1','CoA',173,150,GR),B('c2a',102,129,BL),L('oh','OH',102,173),L('l2','HMG-CoA',117,198),P('coa3','CoA',260,215,GR,.55),L('lf3','CoA-SH libéré',260,240,.8),...KL(.35)],
+[P('enz','HMG-CoA lyase',150,100,PU),...AA(60,150),L('l4','Acétoacétate',92,176),B('c1a',220,150,CO),B('c1b',241,150,CO),P('coa1','CoA',270,150,GR),L('l5','Acétyl-CoA libéré',245,176),...KL(.35)],
+[...AA(60,150),L('l4','Acétoacétate',92,176),A('r1',86,188,0,44),A('r2',98,234,0,-44),...HB(60,250,1,60,150),L('oh2','OH',81,272),L('l6','D-β-hydroxybutyrate',92,296),P('enz','β-hydroxybutyrate déshydrogénase',222,207,PU),P('nad','NADH ⇄ NAD⁺',222,234,TE),B('c1a',220,150,CO,.35),B('c1b',241,150,CO,.35),P('coa1','CoA',270,150,GR,.35),L('l5','Acétyl-CoA libéré',245,176,.35),...KL(.35)],
+[...AA(378,150),L('l4','Acétoacétate',410,176),...HB(378,225,1),L('l6','D-β-hydroxybutyrate',410,250),...ACE(1),P('succ','Succinyl-CoA',590,100,GR),...KL(.25)],
+[...AA(520,150),P('coaT','CoA',612,150,GR,1,590,100),L('l7','Acétoacétyl-CoA',565,176),P('succ2','Succinate',590,100,GR,.6),...HB(520,240,.6),L('l6','D-β-hydroxybutyrate',551,266,.6),...ACE(.5),...KL(.25)],
+[P('enzT','Thiolase',575,100,PU),B('c2a',510,150,BL),B('c2b',531,150,BL),P('coaN','CoA',560,150,GR,1,560,120),B('c3a',592,150,AM),B('c3b',613,150,AM),P('coaT','CoA',642,150,GR),L('la2','Acétyl-CoA',535,176),L('la3','Acétyl-CoA',617,176),A('t1',535,188,20,48),A('t2',617,188,-20,48),{k:'kt',t:'k',x:575,y:262},L('ktl','Cycle de Krebs',575,302),...ACE(.4),...KL(.25)]
+];
+const T=[
+['Contexte : jeûne prolongé ou diabète de type 1',"L'oxaloacétate part vers la néoglucogenèse, donc le cycle de Krebs ralentit dans le foie. L'acétyl-CoA issu de la β-oxydation ne peut plus être condensé sur l'oxaloacétate par la citrate synthase : il rejoint la cétogenèse.","Diapositive 3. Chaque couleur de bille suit les 2 carbones d'un acétyl-CoA de départ (suivi des carbones : complément hors diapo)."],
+['1. Thiolase',"Deux acétyl-CoA se condensent en acétoacétyl-CoA (4 C). Un CoA-SH est libéré.","Diapositive 5, acétyl-CoA (1) et (2)."],
+['2. HMG-CoA synthase',"Un troisième acétyl-CoA s'ajoute : on obtient le β-hydroxy-β-méthylglutaryl-CoA (HMG-CoA, 6 C).","Diapositive 5, acétyl-CoA (3)."],
+['3. HMG-CoA lyase',"Le HMG-CoA est coupé en acétoacétate (4 C) et en un acétyl-CoA. Bilan : 3 acétyl-CoA consommés, 1 libéré.","Diapositives 4 et 5. L'acétyl-CoA libéré porte les carbones de l'acétyl-CoA 1, en corail (complément hors diapo)."],
+['4. β-hydroxybutyrate déshydrogénase',"L'acétoacétate est réduit en D-β-hydroxybutyrate (réaction réversible). Si le NADH augmente, le β-hydroxybutyrate augmente, car le cycle du citrate est congestionné. Si le NAD⁺ augmente, l'acétoacétate et l'acétone augmentent.","Diapositive 5. Le β-hydroxybutyrate n'est pas une cétone, mais il est étroitement associé aux corps cétoniques."],
+['5. Passage dans le sang',"L'acétoacétate et le β-hydroxybutyrate traversent les membranes mitochondriale et plasmique des hépatocytes. Dans le sang, une partie de l'acétoacétate perd un CO₂ par une réaction non enzymatique : c'est l'acétone.","Diapositives 4 et 5. Le CO₂ perdu vient de l'acétyl-CoA 3, en ambre (complément hors diapo)."],
+['6. Tissus : retour du CoA',"Dans le rein, le cerveau, le cœur et les muscles squelettiques, l'acétoacétate reprend un CoA grâce au succinyl-CoA et redevient de l'acétoacétyl-CoA. Le β-hydroxybutyrate sert aussi de combustible.","Diapositives 3 et 4. La diapositive dit « à partir de succinyl-CoA et de coenzyme A » : le succinate formé est un complément hors diapo."],
+['7. Tissus : thiolase',"La thiolase mitochondriale coupe l'acétoacétyl-CoA avec un CoA-SH : deux acétyl-CoA, oxydés dans le cycle du citrate et la chaîne respiratoire.","Diapositives 3 et 4."]];
+const M=[[0,0,0],[2,0,0],[3,0,0],[3,1,0],[3,1,0],[3,1,0],[3,1,0],[3,1,2]];
+const LAB=['Contexte','1','2','3','4','5','6','7'];
+function el(n,a,p){const e=document.createElementNS(SV,n);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+function key(s){return s.t==='l'||s.t==='p'?s.k+'|'+s.txt:s.t==='a'?s.k+'|'+s.dx+','+s.dy:s.k}
+function make(s){const g=el('g',{class:'ck-n'+(s.c?' '+s.c:'')});
+ if(s.t==='b')el('circle',{r:9,'stroke-width':0.5},g);
+ else if(s.t==='p'){const w=Math.round(s.txt.length*6.6+18);el('rect',{x:-w/2,y:-10,width:w,height:20,rx:10,'stroke-width':0.5},g);el('text',{class:'ts','text-anchor':'middle','dominant-baseline':'central'},g).textContent=s.txt}
+ else if(s.t==='l')el('text',{class:'ts','text-anchor':'middle','dominant-baseline':'central'},g).textContent=s.txt;
+ else if(s.t==='a')el('line',{x1:0,y1:0,x2:s.dx,y2:s.dy,class:'arr','marker-end':'url(#ck-ar)'},g);
+ else if(s.t==='x'){el('line',{x1:-7,y1:-7,x2:7,y2:7,class:'ck-x'},g);el('line',{x1:-7,y1:7,x2:7,y2:-7,class:'ck-x'},g)}
+ else if(s.t==='k')el('circle',{r:24,class:'ck-k'},g);
+ return g}
+const tr=(x,y)=>`translate(${x}px,${y}px)`;
+const steps=$('ck-steps');
+steps.innerHTML=LAB.map((l,i)=>`<button class="md" data-i="${i}">${l}</button>`).join('');
+const PLAY='<svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg>',PAUSE='<svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg>',pb=$('ck-play');
+const o={play:false,t:0,vis:true};let cur=0;
+function go(i){cur=Math.max(0,Math.min(F.length-1,i));o.t=0;const seen=new Set();
+ F[cur].forEach(s=>{const k=key(s);seen.add(k);let g=live.get(k);
+  if(!g){g=make(s);g.style.opacity=0;g.style.transform=tr(s.fx??s.x,s.fy??s.y);stage.appendChild(g);live.set(k,g);g.getBoundingClientRect()}
+  g.style.transitionDelay=(s.d||0)+'s';g.style.transform=tr(s.x,s.y);g.style.opacity=s.o??1});
+ live.forEach((g,k)=>{if(!seen.has(k)){g.style.transitionDelay='0s';g.style.opacity=0}});
+ $('ck-ttl').textContent=T[cur][0];$('ck-txt').textContent=T[cur][1];$('ck-note').textContent=T[cur][2];
+ ['ck-m1','ck-m2','ck-m3'].forEach((m,j)=>$(m).textContent=M[cur][j]);
+ $('ck-cnt').textContent='Étape '+(cur+1)+' / '+F.length;
+ steps.querySelectorAll('.md').forEach(b=>b.classList.toggle('on',+b.dataset.i===cur))}
+function setPlay(p){o.play=p;pb.innerHTML=p?PAUSE:PLAY;pb.setAttribute('aria-label',p?'Pause':'Lecture');if(p)wake()}
+const wake=Gate(()=>o.play&&o.vis,dt=>{o.t+=dt;if(o.t>=6){if(cur<F.length-1)go(cur+1);else setPlay(false)}});
+if('IntersectionObserver' in window)new IntersectionObserver(e=>{o.vis=e[0].isIntersecting;wake()}).observe($('cetogenese'));
+steps.querySelectorAll('.md').forEach(b=>b.onclick=()=>{setPlay(false);go(+b.dataset.i)});
+$('ck-prev').onclick=()=>{setPlay(false);go(cur-1)};
+$('ck-next').onclick=()=>{setPlay(false);go(cur+1)};
+pb.onclick=()=>{if(o.play){setPlay(false);return}if(cur===F.length-1)go(0);setPlay(true)};
+setPlay(false);go(0);
+})();
+</script>
+<script>
 /* Menu façon boutique : un onglet par catégorie, panneau déroulant au survol, recherche, tiroir sur mobile.
    Une nouvelle section = une entrée dans MENU (son id, un titre court, une phrase). */
 (function(){
@@ -2670,6 +2773,9 @@ const MENU=[
   k:'RCPG récepteur 7 passages transmembranaires protéine G Gs Gi alpha bêta gamma GDP GTP GTPase adénylate cyclase AMPc glucagon adrénaline effecteur'},
  {id:'ampc',t:'AMPc et PKA',d:"L'AMPc libère la PKA active, puis la phosphodiestérase l'arrête",
   k:'AMPc second messager protéine kinase A PKA R2C2 sous-unités régulatrices catalytiques phosphorylation phosphoprotéine phosphatase phosphodiestérase 5-AMP'}]},
+{id:'cetogenese',tab:'Cours 7.2',titre:'Lipides : cétogenèse et cholestérogenèse',src:'Cours 7.2',cat:'cat-cetogenese',k:'teal',items:[
+ {id:'cetogenese',t:'Cétogenèse',d:"Trois acétyl-CoA donnent l'acétoacétate dans le foie, puis les corps cétoniques servent de combustible aux tissus",
+  k:'corps cétoniques acétoacétate acétone β-hydroxybutyrate thiolase HMG-CoA synthase HMG-CoA lyase hydroxyméthylglutaryl β-hydroxybutyrate déshydrogénase NADH NAD jeûne diabète type 1 oxaloacétate néoglucogenèse succinyl-CoA décarboxylation non enzymatique foie mitochondrie cerveau cœur muscle rein'}]},
 {id:'lipides',tab:'Synchrone 7',titre:'Lipides : lipogenèse, lipolyse, β-oxydation et synthèse des acides gras',src:'Cours synchrone 7',cat:'cat-lipides',k:'blue',items:[
  {id:'betaoxydation',t:'β-oxydation',d:"Le schéma général : activation, transport, oxydation du C3, coupure, tours, cycle ATC",
   k:'bêta-oxydation beta oxydation catabolisme acide gras acyl-CoA acétyl-CoA activation AMP PPi ATP mitochondrie cytosol carbone β C3 FADH₂ NADH coupure thiolyse tours palmitate cycle ATC Krebs CO₂'},
