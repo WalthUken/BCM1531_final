@@ -248,6 +248,22 @@ html.mg-lock{overflow:hidden}
 #betaoxydation .bo-k b{display:block;font-size:18px;font-weight:500}
 #betaoxydation .bo-k span{font-size:12px;color:var(--s)}
 @media (prefers-reduced-motion:reduce){#betaoxydation .bo-mv{transition:none}#betaoxydation .bo-fd{animation:none}}
+#quatreetapes .qe-n{transition:transform 1s ease,opacity .55s ease}
+#quatreetapes.qe-inst .qe-n{transition:none!important}
+#quatreetapes .qe-mb rect{fill:var(--hover);stroke:var(--bs);stroke-width:.5;transition:fill .3s,stroke .3s}
+#quatreetapes .qe-mb text{font-size:11px;fill:var(--s)}
+#quatreetapes .qe-mb.done{opacity:.5}
+#quatreetapes .qe-mb.cur rect{fill:var(--teal-f);stroke:var(--teal-s);stroke-width:1.2}
+#quatreetapes .qe-mb.cur text{fill:var(--teal-t);font-weight:500}
+#quatreetapes .qe-ma{fill:none;stroke:var(--muted);stroke-width:1}
+#quatreetapes .qe-loop{fill:none;stroke:var(--muted);stroke-width:1;stroke-dasharray:3 3;transition:stroke .3s}
+#quatreetapes .qe-loop.cur{stroke:var(--teal-s);stroke-width:1.8;stroke-dasharray:none}
+#quatreetapes .qe-mt{font-size:11px;fill:var(--muted)}
+#quatreetapes .qe-k{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:10px}
+#quatreetapes .qe-k div{background:var(--hover);border-radius:8px;padding:5px 8px;text-align:center}
+#quatreetapes .qe-k b{display:block;font-size:18px;font-weight:500}
+#quatreetapes .qe-k span{font-size:12px;color:var(--s)}
+@media (prefers-reduced-motion:reduce){#quatreetapes .qe-n{transition:none}}
 #elongation .el-mv{transition:transform 1s ease,opacity .6s ease}
 #elongation .el-bd{stroke:var(--s);stroke-width:2}
 #elongation .el-hs{stroke:var(--danger)}
@@ -1124,6 +1140,30 @@ main{max-width:1180px}
 <div class="bo-eq" id="bo-e2">2) β-oxydation (mitochondrie) : Acyl-CoA + CoA → Acétyl-CoA + Acyl-CoA (−2 C)</div>
 <div class="bo-eq" id="bo-e3">3) Cycle ATC (Krebs) : Acétyl-CoA → CO₂ + H₂O + ATP</div>
 <div class="bo-k"><div><b id="bo-kC">16</b><span>Carbones de la chaîne</span></div><div><b id="bo-kA">0</b><span>Acétyl-CoA</span></div><div><b id="bo-kF">0</b><span>FADH₂</span></div><div><b id="bo-kN">0</b><span>NADH</span></div></div>
+</div>
+</div>
+</section>
+
+<section id="quatreetapes">
+<h2>β-oxydation : les 4 étapes d'un tour</h2>
+<p class="src">Cours synchrone 7, diapositives 12 à 16</p>
+<div class="card split">
+<div class="fig">
+<div class="modes gy-nav" id="qe-modes"></div>
+<svg id="qe-svg" width="100%" viewBox="0 0 680 400" role="img">
+<title>Les quatre étapes d'un tour de β-oxydation</title>
+<desc>Dans la mitochondrie, l'acyl-CoA subit quatre étapes. 1, oxydation : l'acyl-CoA déshydrogénase retire un H sur C2 et un sur C3, ce qui crée une double liaison trans, le FAD devient FADH₂ et ses électrons passent par l'ETF jusqu'au coenzyme Q. 2, hydratation : l'énoyl-CoA hydratase ajoute l'eau, le OH sur C3. 3, seconde oxydation : la L-3-hydroxyacyl-CoA déshydrogénase, NAD⁺-dépendante, change le OH en cétone et donne un NADH. 4, thiolyse : la thiolase coupe entre C2 et C3 avec un nouveau CoA, ce qui libère un acétyl-CoA et un acyl-CoA raccourci de 2 carbones, qui recommence un tour.</desc>
+<defs><marker id="qe-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<g id="qe-map"></g>
+<rect x="10" y="82" width="660" height="312" rx="16" stroke-width=".5" style="fill:var(--teal-f);stroke:var(--teal-s);opacity:.3"/>
+<text class="ts" x="22" y="100">Mitochondrie (matrice)</text>
+<g id="qe-dyn"></g>
+</svg>
+<div class="ctl"><button class="icon" id="qe-prev" aria-label="Étape précédente"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6l6 6"/></svg></button><button class="icon" id="qe-replay" aria-label="Rejouer l'étape"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 5v6h-6"/></svg></button><button class="icon" id="qe-next" aria-label="Étape suivante"><svg viewBox="0 0 24 24"><path d="M9 6l6 6l-6 6"/></svg></button><div class="dots" id="qe-dots"></div><span class="cnt" id="qe-cnt" style="white-space:nowrap"></span></div>
+</div>
+<div class="side">
+<div class="cap"><div class="ttl" id="qe-ttl"></div><div class="txt" id="qe-txt"></div><div class="note" id="qe-note"></div></div>
+<div class="qe-k"><div><b id="qe-kF">0</b><span>FADH₂</span></div><div><b id="qe-kN">0</b><span>NADH</span></div><div><b id="qe-kA">0</b><span>Acétyl-CoA</span></div><div><b id="qe-kP">0</b><span>ATP du tour</span></div></div>
 </div>
 </div>
 </section>
@@ -2492,6 +2532,130 @@ go(0);
 })();
 </script>
 <script>
+/* Synchrone 7 : les 4 étapes d'un tour de β-oxydation (diapositives 12 à 16), ids qe-. Rien ne bouge avant un clic : chaque étape joue une courte suite d'images clés (setTimeout, pas de boucle). Chaque nœud garde sa clé d'une image à l'autre : il glisse vers sa nouvelle place, un nœud absent s'efface. */
+(function(){
+const NS='http://www.w3.org/2000/svg',$=id=>document.getElementById(id),SEC=$('quatreetapes'),D=$('qe-dyn'),Y=215;
+const T=(s,x,y,c,an)=>`<text class="${c||'ts'}" x="${x}" y="${y}" text-anchor="${an||'middle'}" dominant-baseline="central">${s}</text>`;
+const L=(x1,y1,x2,y2)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--s)" stroke-width="1.4"/>`;
+const atom=(x,c)=>`<g class="${c}"><rect x="${x-15}" y="${Y-15}" width="30" height="30" rx="15" stroke-width=".5"/>${T('C',x,Y,'th')}</g>`;
+const coaBox=x=>`<g class="c-purple"><rect x="${x}" y="${Y-13}" width="60" height="26" rx="5" stroke-width=".5"/>${T('CoA',x+30,Y,'th')}</g>`;
+const pill=(s,x,y,w,c)=>`<g class="${c}"><rect x="${x}" y="${y-13}" width="${w}" height="26" rx="13" stroke-width=".5"/>${T(s,x+w/2,y,'th')}</g>`;
+const enz=s=>{const w=Math.round(s.length*7.4+28);return {s:`<g class="c-blue"><rect x="${310-w/2}" y="99" width="${w}" height="26" rx="6" stroke-width=".5"/>${T(s,310,112,'th')}</g>`}};
+const Ht=x=>T('H',x,Y-52),Hb=x=>T('H',x,Y+52),Bt=x=>L(x,Y-15,x,Y-41),Bb=x=>L(x,Y+15,x,Y+41);
+/* coordonnées : CoA 40 à 100, S 125, C1 190, C2 270, C3 350, C4 430, R 490 à 540 ; cofacteurs en 440, bac des produits en 570 */
+const PX=440,PY=140,PW=90,PC=PX+PW/2,TX=570,TR=[292,324,356];
+const off=(px,py,hx,hy)=>({dx:px-hx,dy:py-hy});
+function base(){const o={coa:coaBox(40),bcs:L(100,Y,117,Y),S:T('S',125,Y,'th'),bs1:L(133,Y,175,Y),
+ c1:atom(190,'c-coral'),o1:T('O',190,Y-52,'th'),bo1a:L(186,Y-15,186,Y-41),bo1b:L(194,Y-15,194,Y-41),b12:L(205,Y,255,Y),
+ c2:atom(270,'c-coral'),h2t:Ht(270),bh2t:Bt(270),h2b:Hb(270),bh2b:Bb(270),b23:L(285,Y,335,Y),
+ c3:atom(350,'c-amber'),h3t:Ht(350),bh3t:Bt(350),h3b:Hb(350),bh3b:Bb(350),b34:L(365,Y,415,Y),
+ c4:atom(430,'c-gray'),h4t:Ht(430),bh4t:Bt(430),h4b:Hb(430),bh4b:Bb(430),b4r:L(445,Y,490,Y),
+ r:`<g class="c-gray"><rect x="490" y="${Y-13}" width="50" height="26" rx="13" stroke-width=".5"/>${T('R',515,Y,'th')}</g>`,lr:T('reste de la chaîne',515,Y-30),
+ l1:T('C1',190,Y+75),l2:T('C2 (α)',270,Y+75),l3:T('C3 (β)',350,Y+75),
+ tray:`<rect x="562" y="250" width="104" height="124" rx="10" fill="none" stroke="var(--muted)" stroke-dasharray="4 3" stroke-width=".8"/>${T('Produits du tour',614,265)}`};
+ const r={};for(const k in o)r[k]={s:o[k],dx:0,dy:0};return r}
+function ch(p,m){const o={};for(const k in p)o[k]={...p[k]};for(const k in m){const v=m[k];if(v===null)delete o[k];else if(v.s)o[k]={dx:0,dy:0,...v};else o[k]={...o[k],...v}}return o}
+const prod=s=>({s:T(s,300,Y+100,'th')});
+const FRAG=['coa','bcs','S','bs1','c1','o1','bo1a','bo1b','b12','c2','h2t','bh2t','hw','bhw','hS','bhs'];
+const CHAIN=['ncoa','bns','nS','bsc3','c3','o3','bo3a','bo3b','b34','c4','h4t','bh4t','h4b','bh4b','b4r','r','lr'];
+const each=(ks,v)=>Object.fromEntries(ks.map(k=>[k,v]));
+/* étape 0 */
+const f0=ch(base(),{p0:prod('Acyl-CoA')});
+/* étape 1 : oxydation */
+const f1a=ch(f0,{e1:enz('Acyl-CoA déshydrogénase'),fad:{s:pill('FAD',PX,PY,PW,'c-gray')}});
+const f1b=ch(f1a,{h2b:off(PC-8,PY,270,Y+52),bh2b:null,h3t:off(PC+8,PY,350,Y-52),bh3t:null,db23:{s:L(287,Y-6,333,Y-6)}});
+const f1c=ch(f1b,{h2b:null,h3t:null,fad:null,fadh:{s:pill('FADH₂',PX,PY,PW,'c-teal')},etf:{s:T('→ ETF → coenzyme Q',PX+PW+8,PY,'ts','start')}});
+const f1d=ch(f1c,{etf:null,fadh:{dx:TX-PX,dy:TR[0]-PY},p0:null,p1:prod('trans-énoyl-CoA')});
+/* étape 2 : hydratation */
+const f2a=ch(f1d,{e1:null,e2:enz('Énoyl-CoA hydratase'),h2o:{s:pill('H₂O',PX,PY,PW,'c-blue')}});
+const f2b=ch(f2a,{h2o:null,oh3:{s:T('OH',350,Y-52,'th'),...off(PC-12,PY,350,Y-52)},hw:{s:Hb(270),...off(PC+14,PY,270,Y+52)}});
+const f2c=ch(f2b,{oh3:{dx:0,dy:0},hw:{dx:0,dy:0},bo3:{s:Bt(350)},bhw:{s:Bb(270)},db23:null,p1:null,p2:prod('L-3-hydroxyacyl-CoA')});
+/* étape 3 : seconde oxydation */
+const f3a=ch(f2c,{e2:null,e3:enz('L-3-hydroxyacyl-CoA déshydrogénase'),nad:{s:pill('NAD⁺',PX,PY,PW,'c-gray')}});
+const f3b=ch(f3a,{oh3:null,o3:{s:T('O',350,Y-52,'th')},hoh:{s:T('H',364,Y-52,'th')}});
+const f3c=ch(f3b,{hoh:off(PC-8,PY,364,Y-52),h3b:off(PC+8,PY,350,Y+52),bh3b:null,bo3:null,bo3a:{s:L(346,Y-15,346,Y-41)},bo3b:{s:L(354,Y-15,354,Y-41)}});
+const f3d=ch(f3c,{hoh:null,h3b:null,nad:null,nadh:{s:pill('NADH',PX,PY,PW,'c-teal')}});
+const f3e=ch(f3d,{nadh:{dx:TX-PX,dy:TR[1]-PY},p2:null,p3:prod('3-cétoacyl-CoA')});
+/* étape 4 : thiolyse ; le CoA-SH arrive en 420 à 517, puis S se fixe sur C3 et H complète le CH₃ de l'acétyl-CoA */
+const SO={dx:220,dy:PY-Y},FO={dx:-20,dy:100};
+const f4a=ch(f3e,{e3:null,e4:enz('Thiolase'),ncoa:{s:coaBox(200),...SO},bns:{s:L(260,Y,277,Y),...SO},nS:{s:T('S',285,Y,'th'),...SO},hS:{s:T('H',308,Y,'th'),dx:517-308,dy:PY-Y},lsh:{s:T('CoA-SH',470,PY-24)}});
+const f4b=ch(f4a,{cut:{s:`<line x1="310" y1="${Y-34}" x2="310" y2="${Y+34}" stroke="#D85A30" stroke-width="1.6" stroke-dasharray="4 3"/>`}});
+const f4c=ch(f4b,{...each(FRAG.filter(k=>k!=='bhs'),FO),bhs:{s:L(285,Y,300,Y),...FO},b23:null,cut:null,l1:null,l2:null,l3:null,p3:null,lsh:null});
+const f4d=ch(f4c,{ncoa:{dx:0,dy:0},bns:{dx:0,dy:0},nS:{dx:0,dy:0},bsc3:{s:L(293,Y,335,Y)},
+ la:{s:T('Acétyl-CoA (C1 + C2)',140,Y+175,'th')},lc:{s:T('Acyl-CoA (−2 C)',420,Y+75,'th')},ln:{s:T('l’ancien C3 devient le C1',420,Y+93)},
+ tac:{s:pill('Acétyl-CoA',TX,TR[2],PW,'c-coral')}});
+/* étape 5 : tour suivant */
+const f5a=ch(f4d,{...each(FRAG,null),...each(CHAIN,{dx:-160,dy:0}),e4:null,la:null,lc:null,ln:null});
+const DEST={d1:{s:T('1,5 ATP',TX-8,TR[0],'ts','end')},d2:{s:T('2,5 ATP',TX-8,TR[1],'ts','end')},d3:{s:T('10 ATP (cycle ATC)',TX-8,TR[2],'ts','end')}};
+const f5b=ch(f5a,DEST);
+const keep={fadh:f5b.fadh,nadh:f5b.nadh,tac:f5b.tac,...DEST};
+const f5c=ch(base(),{...keep,p5:prod('Nouveau tour : retour à l’étape 1')});
+const S=[
+{b:'Départ',map:{done:[0,1],cur:[]},
+ cap:'L’acide gras a été activé en acyl-CoA dans le cytosol, puis transporté dans la mitochondrie. On zoome sur ses premiers carbones : C1 porte le CoA, C2 est le carbone α, C3 le carbone β. Les quatre étapes qui suivent transforment C3 en cétone, puis coupent entre C2 et C3.',
+ note:'Dans le schéma général (animation précédente), les étapes 1 à 3 forment « l’oxydation du C3 » et l’étape 4 est « la coupure ». R représente le reste de la chaîne.',
+ fr:[[0,f0,[0,0,0,'0']]]},
+{b:'Oxydation',map:{done:[0,1],cur:[2]},
+ cap:'L’acyl-CoA déshydrogénase retire 2 H, un sur C2 et un sur C3, ce qui crée une double liaison trans entre C2 et C3 : c’est le trans-énoyl-CoA. Le FAD devient FADH₂, et ses électrons passent par l’ETF (electron transfer flavoprotein) jusqu’au coenzyme Q de la chaîne respiratoire.',
+ note:'Trois acyl-CoA déshydrogénases chez les mammifères : chaînes longues (plus de 18 C), moyennes (6 à 12 C) et courtes (moins de 6 C).',
+ fr:[[0,f1a],[900,f1b],[2000,f1c],[3300,f1d,[1,0,0,'1,5']]]},
+{b:'Hydratation',map:{done:[0,1,2],cur:[3]},
+ cap:'L’énoyl-CoA hydratase ajoute une molécule d’eau sur la double liaison : le OH se fixe sur C3. On obtient le L-3-hydroxyacyl-CoA.',
+ note:'Le H de l’eau qui va sur C2 est un complément hors diapo.',
+ fr:[[0,f2a],[900,f2b],[1700,f2c]]},
+{b:'Seconde oxydation',map:{done:[0,1,2,3],cur:[4]},
+ cap:'La L-3-hydroxyacyl-CoA déshydrogénase, NAD⁺-dépendante, enlève l’hydrogène du C3 et celui de son OH. Le OH devient une cétone : c’est le 3-cétoacyl-CoA. Le NAD⁺ devient NADH.',
+ note:'La diapositive 15 dit seulement « on enlève un H⁺ au carbone 3 » : le départ du H du OH est un complément hors diapo.',
+ fr:[[0,f3a],[900,f3b],[1500,f3c],[2600,f3d],[3500,f3e,[1,1,0,'4']]]},
+{b:'Thiolyse',map:{done:[0,1,2,3,4],cur:[5]},
+ cap:'La thiolase coupe la liaison entre C2 et C3 (Cα-Cβ) à l’aide d’un nouveau CoA-SH. C1 et C2 partent avec l’ancien CoA : c’est l’acétyl-CoA. Le nouveau CoA se fixe sur l’ancien C3, dont la cétone devient le thioester d’un acyl-CoA raccourci de 2 carbones.',
+ note:'Le H du CoA-SH qui complète le CH₃ de l’acétyl-CoA est un complément hors diapo.',
+ fr:[[0,f4a],[1100,f4b],[1900,f4c],[3000,f4d,[1,1,1,'4 + 10']]]},
+{b:'Tour suivant',map:{done:[0,1,2,3,4,5],cur:[6],loop:1},
+ cap:'L’acyl-CoA (−2 C) devient le substrat d’un nouveau tour : l’ancien C3 est le nouveau C1, et les quatre étapes recommencent (hélice de Lynen). L’acétyl-CoA part au cycle ATC, le FADH₂ et le NADH sont réoxydés par la chaîne respiratoire. Chaque tour rapporte 4 ATP, plus 10 par l’acétyl-CoA.',
+ note:'Dans le schéma général, c’est l’étape « Tours suivants », puis « Cycle ATC ». Rendements de la diapositive 16 : FADH₂ 1,5 ATP, NADH 2,5 ATP, acétyl-CoA 10 ATP par le cycle de Krebs.',
+ fr:[[0,f5a],[1300,f5b],[2300,f5c,[1,1,1,'4 + 10']]]}];
+/* bandeau : où se place l'étape dans la voie entière */
+const MW=[72,72,96,96,96,96,72],MLB=['Activation','Transport','1. Oxydation','2. Hydratation','3. 2ᵉ oxydation','4. Thiolyse','Cycle ATC'],MX=[];
+{let x=10;MW.forEach(w=>{MX.push(x);x+=w+10})}
+const mc=i=>MX[i]+MW[i]/2;
+let mh=MLB.map((s,i)=>`<g class="qe-mb" id="qe-m${i}"><rect x="${MX[i]}" y="22" width="${MW[i]}" height="26" rx="6"/><text x="${mc(i)}" y="35" text-anchor="middle" dominant-baseline="central">${s}</text></g>`).join('');
+for(let i=0;i<6;i++)mh+=`<path class="qe-ma" d="M${MX[i]+MW[i]+1} 35H${MX[i+1]-1}" marker-end="url(#qe-arrow)"/>`;
+mh+=`<path class="qe-loop" id="qe-mloop" d="M${mc(5)} 21C${mc(5)} 3 ${mc(2)} 3 ${mc(2)} 19" marker-end="url(#qe-arrow)"/><text class="qe-mt" x="${(mc(2)+mc(5))/2}" y="16" text-anchor="middle" dominant-baseline="central">nouveau tour</text>`;
+mh+=`<path class="qe-ma" d="M${MX[2]} 54V58H${MX[4]+MW[4]}V54"/><text class="qe-mt" x="${(MX[2]+MX[4]+MW[4])/2}" y="69" text-anchor="middle" dominant-baseline="central">= « oxydation du C3 » du schéma général</text>`;
+mh+=`<path class="qe-ma" d="M${MX[5]} 54V58H${MX[5]+MW[5]}V54"/><text class="qe-mt" x="${mc(5)}" y="69" text-anchor="middle" dominant-baseline="central">= « coupure »</text>`;
+$('qe-map').innerHTML=mh;
+/* moteur à clés */
+let live={},tok=0,cur=0;
+function apply(fr,inst){
+ if(inst)SEC.classList.add('qe-inst');
+ for(const k in live){if(!(k in fr)||live[k].s!==fr[k].s){const g=live[k].g;g.style.opacity=0;setTimeout(()=>g.remove(),inst?0:650);delete live[k]}}
+ for(const k in fr){const v=fr[k],tr=`translate(${v.dx||0}px,${v.dy||0}px)`;
+  if(!live[k]){const g=document.createElementNS(NS,'g');g.setAttribute('class','qe-n');g.innerHTML=v.s;g.style.transform=tr;g.style.opacity=inst?1:0;D.appendChild(g);live[k]={g,s:v.s};
+   if(!inst)requestAnimationFrame(()=>requestAnimationFrame(()=>{if(g.isConnected&&g.style.opacity==='0'&&live[k]&&live[k].g===g)g.style.opacity=1}))}
+  else{live[k].g.style.transform=tr;live[k].g.style.opacity=1}}
+ if(inst){D.getBoundingClientRect();SEC.classList.remove('qe-inst')}}
+function K(k){if(!k)return;['F','N','A','P'].forEach((n,i)=>$('qe-k'+n).textContent=k[i])}
+function last(j){const f=S[j].fr;return f[f.length-1]}
+const modes=$('qe-modes'),dots=$('qe-dots');
+modes.innerHTML=S.map((x,j)=>`<button class="md" data-i="${j}">${j?j<5?j+'. ':'':''}${x.b}</button>`).join('');
+dots.innerHTML=S.map((x,j)=>`<span class="dot" data-i="${j}" title="${x.b}"></span>`).join('');
+modes.querySelectorAll('.md').forEach(b=>b.onclick=()=>go(+b.dataset.i));
+dots.querySelectorAll('.dot').forEach(b=>b.onclick=()=>go(+b.dataset.i));
+function go(j){const t=++tok;cur=(j+S.length)%S.length;const s=S[cur];
+ if(cur===0){apply({},true);K([0,0,0,'0'])}else{const p=last(cur-1);apply(p[1],true);K(S.slice(0,cur).map(x=>x.fr.filter(f=>f[2]).pop()).filter(Boolean).pop()[2])}
+ s.fr.forEach(([ms,f,k])=>setTimeout(()=>{if(t===tok){apply(f,false);K(k)}},ms+60));
+ MLB.forEach((x,i)=>{const g=$('qe-m'+i);g.classList.toggle('cur',s.map.cur.includes(i));g.classList.toggle('done',s.map.done.includes(i))});
+ $('qe-mloop').classList.toggle('cur',!!s.map.loop);
+ modes.querySelectorAll('.md').forEach(b=>b.classList.toggle('on',+b.dataset.i===cur));
+ dots.querySelectorAll('.dot').forEach(b=>b.classList.toggle('on',+b.dataset.i===cur));
+ $('qe-ttl').textContent=(cur&&cur<5?cur+'. ':'')+s.b;$('qe-txt').textContent=s.cap;$('qe-note').textContent=s.note;
+ $('qe-cnt').textContent=(cur+1)+' / '+S.length}
+$('qe-prev').onclick=()=>go(cur-1);$('qe-next').onclick=()=>go(cur+1);$('qe-replay').onclick=()=>go(cur);
+go(0);
+})();
+</script>
+<script>
 /* Synchrone 7 : synthèse des acides gras, voie complète (diapositives 22 à 38), ids fa-. Chaque étape joue une courte ligne de temps (setTimeout annulé par tok), pas de boucle. */
 (function(){
 const $=id=>document.getElementById(id);
@@ -2779,6 +2943,8 @@ const MENU=[
 {id:'lipides',tab:'Synchrone 7',titre:'Lipides : lipogenèse, lipolyse, β-oxydation et synthèse des acides gras',src:'Cours synchrone 7',cat:'cat-lipides',k:'blue',items:[
  {id:'betaoxydation',t:'β-oxydation',d:"Le schéma général : activation, transport, oxydation du C3, coupure, tours, cycle ATC",
   k:'bêta-oxydation beta oxydation catabolisme acide gras acyl-CoA acétyl-CoA activation AMP PPi ATP mitochondrie cytosol carbone β C3 FADH₂ NADH coupure thiolyse tours palmitate cycle ATC Krebs CO₂'},
+ {id:'quatreetapes',t:'Les 4 étapes de la β-oxydation',d:"Oxydation, hydratation, seconde oxydation, thiolyse, et le tour suivant",
+  k:'bêta-oxydation beta 4 étapes quatre acyl-CoA déshydrogénase FAD FADH₂ ETF electron transfer flavoprotein coenzyme Q trans-énoyl-CoA énoyl-CoA hydratase hydratation L-3-hydroxyacyl-CoA déshydrogénase NAD NADH 3-cétoacyl-CoA thiolase thiolyse CoA-SH acétyl-CoA hélice de Lynen tour chaîne respiratoire'},
  {id:'synthese',t:'Synthèse des acides gras',d:"La voie complète : navette du citrate, ACC, synthase, sept tours, bilan et destin du palmitate",
   k:'synthèse acides gras lipogenèse citrate navette citrate lyase malate enzyme malique NADPH pyruvate carboxylase acétyl-CoA carboxylase ACC biotine malonyl-CoA insuline glucagon synthase ACP KS transacylase condensation réduction déshydratation thiolase palmitate élongation désaturation estérification'},
  {id:'elongation',t:'Élongation des acides gras',d:"De l'acyl-ACP à 4 C au palmitate, deux carbones par tour",
